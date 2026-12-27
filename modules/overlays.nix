@@ -1,5 +1,9 @@
+{ inputs, ... }:
 {
-  flake.overlays.default = final: _prev: {
-    tack = final.callPackage ../pkgs/tack.nix { };
+  flake.overlays.default = final: prev: {
+    stable = import inputs.nixpkgs-stable {
+      inherit (prev.stdenv.hostPlatform) system;
+      config.allowUnfree = true;
+    };
   };
 }

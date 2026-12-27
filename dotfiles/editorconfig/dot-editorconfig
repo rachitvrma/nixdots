@@ -40,5 +40,3 @@ indent_size = 2
 [*.{diff,patch}]
 trim_trailing_whitespace = false
 insert_final_newline = false
-
-

@@ -1,13 +1,132 @@
-# System-wide packages. Program *configuration* lives in the topic modules
-# (shell.nix, desktop.nix, services-user.nix, ...) and in stow/.
+{ inputs, ... }:
 {
   flake.nixosModules.packages =
     { pkgs, ... }:
     {
+      nixpkgs.overlays = [
+        (final: prev: {
+          pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+            (python-final: python-prev: {
+              pykeepass = python-prev.pykeepass.overridePythonAttrs (_: {
+                doCheck = false;
+              });
+            })
+          ];
+        })
+      ];
+
       environment.systemPackages = with pkgs; [
-        # Media
-        aria2
-        yt-dlp
+        # --- Shells & CLI -----------------------------------------------------
+        bat
+        carapace
+        chafa
+        fastfetch
+        fd
+        figlet
+        file
+        fzf
+        jdupes
+        gdu
+        lsd
+        pay-respects
+        ripgrep
+        sl
+        starship
+        tealdeer
+        stable.television
+        trash-cli
+        w3m
+        wget
+        wgetpaste
+        yazi
+        zoxide
+
+        # --- Dev & Toolchains -------------------------------------------------
+        stable.devenv
+        cargo
+        direnv
+        dprint
+        gcc
+        gh
+        git-crypt
+        git-lfs
+        gitFull
+        gitingest
+        gnumake
+        go
+        jjui
+        jq
+        jujutsu
+        julia-bin
+        just
+        just-formatter
+        just-lsp
+        lazygit
+        luajitPackages.tree-sitter-cli
+        luarocks
+        neovim
+        nixd
+        nix-direnv
+        nixfmt
+        nodejs
+        phpPackages.composer
+        pnpm
+        python3
+        python3Packages.pynvim
+        ruby
+        ruff
+        rustc
+        shfmt
+        stow
+        tack
+        tea
+        unzip
+        uv
+        vim
+
+        # --- Desktop, Wayland & Network TUI -----------------------------------
+        bluetui
+        ddcui
+        ddcutil
+        ddcutil-service
+        impala # For connecting to wifi networks
+        kitty
+        libnotify
+        lxmenu-data
+        shared-mime-info
+        speedtest-cli
+        wl-clipboard
+        xdg-terminal-exec
+        xdg-user-dirs
+        xdg-user-dirs-gtk
+
+        # --- Browsers, Chat, Mail --------------------------------------------
+        aerc
+        equibop
+        firefox
+        iamb
+        qutebrowser
+        weechat
+
+        # ---- Tasks , Agenda and Notes -----------------------------------
+        stable.taskwarrior3 # taskwarrior cli
+        taskwarrior-tui # taskwarrior TUI
+        zk # Zettelkasten Notes system
+
+        # ---- RSS and News
+        eilmeldung # Used with miniflux as the backend
+
+        # --- Media & Documents ------------------------------------------------
+        aria2 # Aria2
+        python3Packages.aria2p  # Aria2 TUI
+        atomicparsley
+        cava
+        gelasio
+        hunspell
+        hunspellDicts.en_US
+        imagemagick
+        libreoffice
+        mpd
         (mpv.override {
           mpv-unwrapped = pkgs.mpv-unwrapped.override {
             ffmpeg = pkgs.ffmpeg-full;
@@ -25,135 +144,51 @@
             mpris
           ];
         })
-        cava
+        pandoc
+        pinta
+        resvg
+        rmpc
         swayimg
+        timr-tui
         wiremix
+        yt-dlp
         zathura
 
-        wgetpaste
-
-        # custom package of forge cli
-        (pkgs.buildGoModule {
-          pname = "forge-cli";
-          version = "main";
-
-          src = pkgs.fetchFromGitHub {
-            owner = "git-pkgs";
-            repo = "forge";
-            rev = "main";
-            # hash = pkgs.lib.fakeHash;
-            hash = "sha256-Taf/M9ZhfdFSk3B34HvjI9ynMK9+mkei26OYvLzoBMM=";
-          };
-
-          # vendorHash = pkgs.lib.fakeHash;
-          vendorHash = "sha256-QPJPOUdqCL64QTox2WG0Pg6HmtUWzZgVg8mYFk5cifo=";
-
-          nativeBuildInputs = with pkgs; [ git ];
-          doCheck = false;
-        })
-
-        # For emacs reader mode
-        (mupdf.override {
-          enableOcr = true;
-          enableCxx = true;
-          enablePython = true;
-        })
-        python314Packages.pymupdf
-
-        pinta
-
-        # Documents
-        pandoc
-        libreoffice
-        gelasio # font needed by LibreOffice
-
-        # Apps
-        equibop # FIXME: fix the autostart file somehow
-        # qutebrowser # A Keyboard based browser based on Python and stuff
-        (nyxt.override {
-          xclip = null;
-        })
-        pcmanfm
-        speedtest-cli
-        timr-tui
-        figlet
-        sl
-
-        # Theme stuff
-        bibata-cursors
-        nwg-look
-        (gruvbox-plus-icons.override {
-          folder-color = "purple";
-        })
-        # papirus-icon-theme
-        gsettings-desktop-schemas
-        glib
-        adw-gtk3
-
-        # Desktop plumbing
-        kitty
-        xdg-terminal-exec
-        wl-clipboard
-        shared-mime-info
-        lxmenu-data
-        ddcutil
-        ddcutil-service
-        ddcui
-
-        # Files and disks
-        trash-cli # see the trash-empty timer in services-user.nix
-        jdupes
-        gdu
-        ntfsprogs
-        file
-        wget
-
-        # System monitors
+        # --- System, Disks & Android ------------------------------------------
+        android-tools
         bottom
         btop
+        caligula
         htop
-
-        kdePackages.qt6ct
-        libsForQt5.qt5ct
-
-        # Android
-        android-tools
+        ntfsprogs
         scrcpy
 
-        # Browser
-        firefox
+        # --- Theming & Icons --------------------------------------------------
+        adw-gtk3
+        bibata-cursors
+        glib
+        (gruvbox-plus-icons.override { folder-color = "purple"; })
+        gsettings-desktop-schemas
+        kdePackages.qt6ct
+        libsForQt5.qt5ct
+        nwg-look
+        papirus-icon-theme
 
-        # Nix tooling
-        nix-prefetch
-        nix-prefetch-github
+        # --- Secrets & Nix Tooling --------------------------------------------
         nix-auth
-        nix-search-tv # TODO: set it up
         nix-output-monitor
+        nix-search-tv
         nix-your-shell
-        gitingest
-        gitFull
-        git-crypt
-
-        # Secrets
         pass-wayland
-
-        # pinentry packages
-        pinentry-emacs
-
-        # For user dirs
-        xdg-user-dirs
-        xdg-user-dirs-gtk
+        gopass # A better pass alternative
+        libsecret # For the secret-tool command
+        pinentry-egui
+        seahorse
       ];
 
+      # NixOS-specific environment variables only; general vars live in dotfiles.
       environment.sessionVariables = {
-        # Wayland hints that are safe in every session. Compositor-only
-        # variables (SDL_VIDEODRIVER, QT_QPA_PLATFORM, GDK_BACKEND, ...) live in
-        # stow/noctalia-stack/.../umbriel/config.toml, so X11 and TTY
-        # sessions are not forced onto Wayland.
-        NIXOS_OZONE_WL = 1;
-        ELECTRON_OZONE_PLATFORM_HINT = "auto";
-        MOZ_ENABLE_WAYLAND = 1;
-        GTK_USE_PORTAL = 1;
+        NIXOS_OZONE_WL = "1";
       };
 
       programs = {
@@ -162,18 +197,66 @@
           enable = true;
           binfmt = true;
         };
-        git = {
+        # Java Programming Environment
+        java = {
           enable = true;
-          package = pkgs.gitFull;
-          lfs.enable = true;
+          binfmt = true;
         };
-        seahorse.enable = true;
+        npm.enable = true; # enable the npm package manager
+
+        bash = {
+          enable = true;
+          completion.enable = true;
+        };
+        fish = {
+          enable = true;
+          vendor = {
+            functions.enable = true;
+            completions.enable = true;
+            config.enable = true;
+          };
+        };
       };
 
-      # Use the system module for edge cases
+      # Mandoc instead of man-db
+      documentation = {
+        info.enable = false;
+        man = {
+          mandoc.enable = true;
+          man-db.enable = false;
+        };
+      };
+
+      # Locate service for locate commands
+      # uses plocate by default
+      services.locate = {
+        enable = true;
+      };
+
       xdg.terminal-exec = {
         enable = true;
         settings.default = [ "kitty.desktop" ];
+      };
+
+      environment = {
+        pathsToLink = [
+          "/share/bash-completion" # bash completion
+          "/share/nix-direnv" # Sourced from the shell
+        ];
+        shellAliases = {
+          ls = null;
+          ll = null;
+          l = null;
+        };
+      };
+
+      security.sudo = {
+        enable = true;
+        execWheelOnly = true;
+        package = pkgs.sudo.override { withInsults = true; };
+        extraConfig = ''
+          Defaults pwfeedback
+        '';
       };
     };
 }

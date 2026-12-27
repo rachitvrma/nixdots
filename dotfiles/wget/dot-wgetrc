@@ -16,5 +16,3 @@ progress = bar
 
 # refuse non-ASCII control characters in filenames
 restrict_file_names = unix
-
-

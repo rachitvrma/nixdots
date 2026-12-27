@@ -18,7 +18,7 @@
 	verbose = true
 
 [core]
-	editor = "emacsclient -ca \"\""
+	editor = "nvim"
 	fsmonitor = true
 	untrackedCache = true
 
@@ -55,7 +55,7 @@
 	smudge = "git-lfs smudge -- %f"
 
 [init]
-	defaultBranch = "main"
+	defaultBranch = main
 
 [merge]
 	conflictstyle = "zdiff3"
@@ -85,8 +85,6 @@
 	gpgSign = true
 
 [user]
-	email = "rachitverma1122@gmail.com"
-	name = "Rachit Kumar Verma"
+	email = rachitverma1122@gmail.com
+	name = Rachit Kumar Verma
 	signingKey = "C9C615C3FD2FDB09"
-
-

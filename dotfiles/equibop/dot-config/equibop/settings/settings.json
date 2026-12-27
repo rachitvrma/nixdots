@@ -24,7 +24,7 @@
     "nativeTitleBar": false,
     "plugins": {
         "ChatInputButtonAPI": {
-            "enabled": false
+            "enabled": true
         },
         "CommandsAPI": {
             "enabled": true
@@ -33,16 +33,16 @@
             "enabled": false
         },
         "MemberListDecoratorsAPI": {
-            "enabled": false
+            "enabled": true
         },
         "MessageAccessoriesAPI": {
             "enabled": true
         },
         "MessageDecorationsAPI": {
-            "enabled": false
+            "enabled": true
         },
         "MessageEventsAPI": {
-            "enabled": false
+            "enabled": true
         },
         "MessagePopoverAPI": {
             "enabled": false
@@ -114,7 +114,10 @@
             "enabled": false
         },
         "CallTimer": {
-            "enabled": false
+            "enabled": true,
+            "allCallTimers": false,
+            "showInHoverCard": true,
+            "watchLargeGuilds": false
         },
         "CharacterCounter": {
             "enabled": false
@@ -180,7 +183,7 @@
             "enabled": false
         },
         "FakeNitro": {
-            "enabled": false
+            "enabled": true
         },
         "FakeProfileThemes": {
             "enabled": false
@@ -378,7 +381,13 @@
             "enabled": false
         },
         "RelationshipNotifier": {
-            "enabled": false
+            "enabled": true,
+            "offlineRemovals": true,
+            "groups": true,
+            "servers": true,
+            "friends": true,
+            "friendRequestCancels": true,
+            "roles": true
         },
         "ReplaceGoogleSearch": {
             "enabled": false
@@ -435,7 +444,8 @@
             "enabled": false
         },
         "SilentTyping": {
-            "enabled": false
+            "enabled": true,
+            "hideDmListTypingIndicators": false
         },
         "SortFriends": {
             "enabled": false
@@ -524,10 +534,11 @@
             "overrideCommonKeybinds": true
         },
         "WebScreenShareFixes": {
-            "enabled": true
+            "enabled": true,
+            "betterCodecs": false
         },
         "WhoReacted": {
-            "enabled": false
+            "enabled": true
         },
         "XSOverlay": {
             "enabled": false
@@ -539,7 +550,7 @@
             "enabled": false
         },
         "HeaderBarAPI": {
-            "enabled": false
+            "enabled": true
         },
         "ProfileCollectionsAPI": {
             "enabled": false
@@ -554,7 +565,7 @@
             "enabled": false
         },
         "ConcatenatedModules": {
-            "enabled": false
+            "enabled": true
         },
         "AdvancedPermissions": {
             "enabled": false
@@ -689,7 +700,27 @@
             "enabled": false
         },
         "Declutter": {
-            "enabled": false
+            "enabled": true,
+            "removeProfileFrame": true,
+            "removeAvatarDecoration": false,
+            "removeNameplate": true,
+            "removeProfileEffect": true,
+            "removeClanTag": true,
+            "removeDisplayNameStyles": true,
+            "alwaysShowUsername": true,
+            "removeAccountPopoutBadges": false,
+            "removeAccountPopoutOrbs": false,
+            "removeInvisibleWarning": false,
+            "removeButtonTooltips": false,
+            "removeAudioMenus": true,
+            "removeShopAboveDms": false,
+            "removeQuestsAboveDms": false,
+            "removeLibraryAboveDms": false,
+            "removeFamilyCenterAboveDms": false,
+            "removeServerBoostInfo": true,
+            "removeBillingSettings": true,
+            "removeGiftButton": true,
+            "removeUnavailableEmojiPicker": true
         },
         "DisableCameras": {
             "enabled": false
@@ -713,7 +744,24 @@
             "enabled": false
         },
         "EquiTweaks": {
-            "enabled": false
+            "enabled": true,
+            "noMirroredCamera": false,
+            "removeActivitySection": false,
+            "showYourOwnActivityButtons": false,
+            "forceRoleIcon": false,
+            "restoreFileDownloadButton": false,
+            "noModalAnimation": false,
+            "disableAdoptTagPrompt": false,
+            "disableHolidayNotifications": false,
+            "jsonGateway": false,
+            "hideVoiceIndicatorForMutedChannels": false,
+            "noOnboarding": false,
+            "removeChannelSuggestions": false,
+            "showAllBadges": false,
+            "enableAutoCorrect": false,
+            "gifPickerTyping": false,
+            "noBulletPoints": false,
+            "accountStandingButton": false
         },
         "EquibopStreamFixes": {
             "enabled": false
@@ -945,7 +993,7 @@
         },
         "Questify": {
             "enabled": false,
-            "migrationVersion": 1
+            "migrationVersion": 2
         },
         "Quoter": {
             "enabled": false
@@ -972,7 +1020,15 @@
             "enabled": false
         },
         "RichPresence": {
-            "enabled": false
+            "enabled": true,
+            "_migrated": true,
+            "abs_enabled": false,
+            "tosu_enabled": false,
+            "sfm_enabled": false,
+            "jf_enabled": false,
+            "gr_enabled": false,
+            "nd_enabled": false,
+            "px_enabled": false
         },
         "RPCEditor": {
             "enabled": false
@@ -1050,7 +1106,7 @@
             "enabled": false
         },
         "Streaks": {
-            "enabled": false
+            "enabled": true
         },
         "StreamingCodecDisabler": {
             "enabled": false
@@ -1160,6 +1216,31 @@
             "enabled": true,
             "settingsLocation": "aboveNitro",
             "includeVencordInfoWhenCopying": true
+        },
+        "BetterYouTubeEmbeds": {
+            "enabled": true,
+            "youtubeDescription": false
+        },
+        "VesktopPatches": {
+            "enabled": true
+        },
+        "EditUsers": {
+            "enabled": true
+        },
+        "BetterTimeMention": {
+            "enabled": true
+        },
+        "OpenInMpv": {
+            "enabled": true
+        },
+        "FlattenCopyServerInfo": {
+            "enabled": false
+        },
+        "FolderNotificationSettings": {
+            "enabled": true
+        },
+        "EquicordHelper": {
+            "enabled": true
         }
     },
     "uiElements": {
@@ -1177,6 +1258,8 @@
         "authenticated": false,
         "url": "https://cloud.equicord.org/",
         "settingsSync": false,
-        "settingsSyncVersion": 1794970805453
-    }
+        "settingsSyncVersion": 1797873855671
+    },
+    "enableBackgroundRendering": false,
+    "disableBackgroundOptimization": true
 }

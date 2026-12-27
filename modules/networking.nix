@@ -33,9 +33,6 @@
         ];
       };
     };
-
-    # Control iwd from the terminal
-    environment.systemPackages = [ pkgs.impala ];
   };
 }
 

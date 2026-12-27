@@ -5,7 +5,4 @@ enabled = true
 enabled = true
 workspaces = "dynamic"
 workspace_axis = "vertical"
-min_workspaces = 3
-scale = 1.0
-
-
+min_workspaces = 2

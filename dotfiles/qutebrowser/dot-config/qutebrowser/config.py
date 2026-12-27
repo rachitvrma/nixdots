@@ -7,15 +7,16 @@ config.set("content.blocking.whitelist", [])
 config.set("content.javascript.clipboard", "access")
 config.set("content.javascript.modal_dialog", True)
 config.set("content.webgl", False)
-config.set("editor.command", ["emacsclient", "-c", "--alternate-editor=", "{}"])
-config.set("fonts.default_family", "JetBrainsMono Nerd Font")
+# TODO: make it neovim
+# config.set("editor.command", ["emacsclient", "-c", "--alternate-editor=", "{}"])
+config.set("fonts.default_family", "Iosevka Nerd Font")
 config.set("fonts.default_size", "12pt")
-config.set("fonts.web.family.cursive", "JetBrainsMono Nerd Font")
-config.set("fonts.web.family.fantasy", "JetBrainsMono Nerd Font")
-config.set("fonts.web.family.fixed", "JetBrainsMono Nerd Font")
-config.set("fonts.web.family.sans_serif", "JetBrainsMono Nerd Font")
-config.set("fonts.web.family.serif", "JetBrainsMono Nerd Font")
-config.set("fonts.web.family.standard", "JetBrainsMono Nerd Font")
+config.set("fonts.web.family.cursive", "Iosevka Nerd Font")
+config.set("fonts.web.family.fantasy", "Iosevka Nerd Font")
+config.set("fonts.web.family.fixed", "Iosevka Nerd Font")
+config.set("fonts.web.family.sans_serif", "Iosevka Nerd Font")
+config.set("fonts.web.family.serif", "Iosevka Nerd Font")
+config.set("fonts.web.family.standard", "Iosevka Nerd Font")
 config.set("fonts.web.size.default", 16)
 
 c.aliases['mpv'] = 'spawn -u view_in_mpv'
@@ -29,10 +30,5 @@ c.url.searchengines['w'] = "https://en.wikipedia.org/wiki/Special:Search?search=
 c.url.searchengines['yt'] = "https://www.youtube.com/results?search_query={}"
 c.url.searchengines['ytm'] = "https://music.youtube.com/search?q={}"
 
-# Load Emacs keybindings
-config.source('qutemacs.py')
-
 # Load noctalia colors
 config.source('noctalia/colors.py')
-
-

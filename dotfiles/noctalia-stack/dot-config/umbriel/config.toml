@@ -19,6 +19,15 @@ files = [
 
 [overview]
 zoom = 0.5
+workspace_wallpaper = true
+# shortcut_keys = "1234567890"
+shortcut_keys = "arstgmneio"
+
+[overview.spread]
+all_workspaces = true
+all_outputs = true
+# FIXME: Don't know why but it doesn't work
+workspace_strip = true
 
 [workspaces]
 back_and_forth = true

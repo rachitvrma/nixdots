@@ -10,14 +10,14 @@
   networking.hostName = "nixpavilion";
 
   programs = {
-    vim.enable = true;
     nano.enable = false;
     gnupg = {
       dirmngr.enable = true;
       agent = {
         enable = true;
         enableSSHSupport = true;
-        pinentryPackage = pkgs.pinentry-emacs;
+        # Check ~/.gnupg/gpg-agent.conf for pinentry-program
+        pinentryPackage = pkgs.pinentry-egui;
       };
     };
   };
@@ -83,10 +83,5 @@
         vulkan-validation-layers
       ];
     };
-  };
-
-  environment = {
-    systemPackages = [ pkgs.bluetui ];
-    sessionVariables.LIBVA_DRIVER_NAME = "iHD"; # intel-media-driver
   };
 }

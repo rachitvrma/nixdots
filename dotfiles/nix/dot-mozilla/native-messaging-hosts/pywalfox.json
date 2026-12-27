@@ -1,9 +1,0 @@
-{
-  "allowed_extensions": [
-    "pywalfox@frewacom.org"
-  ],
-  "description": "Noctalia Firefox theme native messaging host",
-  "name": "pywalfox",
-  "path": "/nix/store/9pvbzvw6wnww54ik1bfiyl77nkm8a956-noctalia-5.5.0/bin/.noctalia-wrapped",
-  "type": "stdio"
-}

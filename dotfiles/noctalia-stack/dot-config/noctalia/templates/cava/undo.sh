@@ -26,5 +26,3 @@ fi
 if [ "$changed" -eq 1 ] && pgrep -x cava >/dev/null && ! pgrep -ax cava | grep -q -- '-p.*stdin'; then
     pkill -USR1 -x cava || true
 fi
-
-

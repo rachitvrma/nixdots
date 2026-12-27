@@ -27,6 +27,9 @@ gh = "github:{path}"
 [inputs.nixpkgs]
 url = "gh:nixos/nixpkgs/nixos-unstable"
 
+[inputs.nixpkgs-stable]
+url = "gh:nixos/nixpkgs/nixos-26.11"
+
 [inputs.agenix]
 url = "gh:ryantm/agenix"
 follows = { nixpkgs = "nixpkgs" }

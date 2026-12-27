@@ -1,29 +1,41 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 host := "nixpavilion"
-stow := env("STOW", "stow")
 
-# Plain `just` lists all the commands available
+# Show available recipes.
 default:
-  @just --list
+    @just --list
 
-# --- dotfiles ---------------------------------------------------------------
+# --- Dotfiles (GNU Stow) ----------------------------------------------------
 
-# just install            all packages
-# just install fish git   specific packages
-# Conflicting files are moved to *.pre-stow first.
-install *pkgs:
-    ./scripts/backup-conflicts.sh {{ pkgs }}
-    {{ stow }} {{ if pkgs == "" { `ls dotfiles | xargs` } else { pkgs } }}
-    @for d in ~/.gnupg ~/.ssh; do [ -d "$d" ] && chmod 700 "$d" || true; done
-    @echo "===Dotfiles Installed==="
+# Install every package, or only the packages supplied as arguments.
+install *packages:
+    "{{justfile_directory()}}/scripts/stow/stow-install.sh" {{packages}}
+    "{{justfile_directory()}}/scripts/fix-home-permissions.sh"
 
-# Simulate only: no backups, nothing modified. Conflicts show up as errors.
-dry *pkgs:
-    stow -nv {{ if pkgs == "" { `ls dotfiles | xargs` } else { pkgs } }}
+# Uninstall all packages (with confirmation), or selected packages.
+uninstall *packages:
+    "{{justfile_directory()}}/scripts/stow/stow-uninstall.sh" {{packages}}
 
-uninstall *pkgs:
-    {{ stow }} -D {{ if pkgs == "" { `ls dotfiles | xargs` } else { pkgs } }}
+# Unstow selected packages, then permanently delete their source directories.
+delete *packages:
+    "{{justfile_directory()}}/scripts/stow/stow-delete.sh" {{packages}}
+
+# Preview installation without changing anything.
+dry *packages:
+    "{{justfile_directory()}}/scripts/stow/stow-dry-run.sh" {{packages}}
+
+# List available Stow packages.
+packages:
+    @find "{{justfile_directory()}}/dotfiles" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort
+
+# Apply secure permissions to ~/.gnupg and ~/.ssh.
+permissions:
+    "{{justfile_directory()}}/scripts/fix-home-permissions.sh"
+
+# Install or update Fish plugins via Fisher.
+fisher:
+    "{{justfile_directory()}}/scripts/30-install-fisher.sh"
 
 # --- NixOS ------------------------------------------------------------------
 
@@ -45,6 +57,10 @@ update:
 fmt:
     nix fmt
 
+# Clean all the rebuilt generations.
+clean:
+    nh clean all
+
 # Install onto a blank disk: partitions, encrypts, creates the swapfile.
 # DESTROYS /dev/nvme0n1. Run from the NixOS installer.
 nixos-install:
@@ -53,8 +69,4 @@ nixos-install:
 
 # Only needed if hibernation does not resume (see _hibernation.nix).
 resume-offset:
-    ./scripts/nixos/resume-offset.sh
-
-# Clean all the rebuilt generations
-clean:
-  nh clean all
+    "{{justfile_directory()}}/scripts/nixos/resume-offset.sh"

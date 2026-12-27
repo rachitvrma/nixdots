@@ -9,5 +9,3 @@ layout.mode = "master"
 name = "STATS"
 output = "DP-1"
 layout.mode = "dwindle"
-
-

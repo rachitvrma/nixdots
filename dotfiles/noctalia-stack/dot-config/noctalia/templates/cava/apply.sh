@@ -37,5 +37,3 @@ if pgrep -x cava >/dev/null; then
         pkill -USR1 -x cava || true
     fi
 fi
-
-

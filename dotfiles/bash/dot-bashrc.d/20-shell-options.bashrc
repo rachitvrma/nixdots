@@ -1,4 +1,4 @@
-# -*- mode: sh; sh-shell: bash -*-
+# vim: set ft=bash:
 # Interactive shell options and history behaviour.
 
 shopt -s histappend extglob globstar checkjobs cdspell autocd
@@ -13,5 +13,3 @@ HISTIGNORE='ls:cd:exit'
 
 # GPG needs to know the terminal for pinentry
 export GPG_TTY="$(tty)"
-
-

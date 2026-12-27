@@ -20,7 +20,7 @@
         path:
         lib.fileset.toList (
           lib.fileset.fileFilter (
-            f: f.hasExt "nix" && f.name != "flake.nix" && f.name != "secrets.nix" && !lib.hasPrefix "_" f.name
+            f: f.hasExt "nix" && f.name != "flake.nix" && f.name != "agenix-rules.nix" && !lib.hasPrefix "_" f.name
           ) path
         );
     in

@@ -16,6 +16,7 @@ desktop.ini
 #*#
 .#*
 .direnv
+.devenv
 __pycache__/
 *.py[cod]
 .venv/
@@ -29,5 +30,3 @@ dist/
 build/
 *.egg-info/
 .direnv/
-
-

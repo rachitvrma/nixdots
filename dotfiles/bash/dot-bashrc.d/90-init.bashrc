@@ -1,4 +1,4 @@
-# -*- mode: sh; sh-shell: bash -*-
+# vim: set ft=bash:
 # Tool initialisation. Loaded last on purpose: starship, direnv and zoxide all
 # hook PROMPT_COMMAND, and zoxide should come after the others.
 

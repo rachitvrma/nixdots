@@ -11,5 +11,3 @@
 --format bestvideo+bestaudio/best
 --ignore-errors
 --restrict-filenames
-
-

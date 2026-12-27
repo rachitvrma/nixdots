@@ -29,6 +29,11 @@
           accept-flake-config = true;
           # root-equivalent. The primary user is in wheel already.
           trusted-users = [ "@wheel" ];
+
+          # Keeps .drv build scripts for anything that is curently alive
+          keep-derivations = true;
+          # Keeps build time dependencies for any built .drv
+          keep-outputs = true;
         };
 
         # Flake-only system: no channels, <nixpkgs> comes from the pinned input.
@@ -47,6 +52,7 @@
           nixConfTokens = true;
         };
         # Prebuilt index for nix-locate and `comma`.
+        # DON'T enable comma again
         nix-index-database.comma.enable = true;
         nix-index.enable = true;
         nh = {

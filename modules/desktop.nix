@@ -9,6 +9,8 @@
       };
     in
     {
+      # File manager that goes with Noctalia
+      environment.systemPackages = [ pkgs.luciole ];
       programs = {
         umbriel.enable = true;
         noctalia = {

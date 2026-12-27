@@ -9,7 +9,7 @@
         # Needed so symbols-only Nerd Font etc. are picked up as fallbacks.
         packages = with pkgs; [
           nerd-fonts.symbols-only
-          nerd-fonts.jetbrains-mono
+          nerd-fonts.iosevka
           noto-fonts
           noto-fonts-cjk-sans
           noto-fonts-cjk-serif
@@ -24,9 +24,9 @@
         fontconfig = {
           enable = true;
           defaultFonts = {
-            monospace = [ "JetBrainsMono Nerd Font" ];
-            serif = [ "JetBrainsMono Nerd Font" ];
-            sansSerif = [ "JetBrainsMono Nerd Font" ];
+            monospace = [ "Iosevka Nerd Font" ];
+            serif = [ "Iosevka Nerd Font" ];
+            sansSerif = [ "Iosevka Nerd Font" ];
             emoji = [ "Noto Color Emoji" ];
           };
         };

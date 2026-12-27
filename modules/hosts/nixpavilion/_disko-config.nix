@@ -56,10 +56,6 @@
                         mountpoint = "/nix";
                         inherit mountOptions;
                       };
-                      "/nix/store" = {
-                        mountpoint = "/nix/store";
-                        inherit mountOptions;
-                      };
                       # Swapfile for hibernation. disko creates it with
                       # `btrfs filesystem mkswapfile` (NOCOW, uncompressed), so
                       # this subvolume must not be snapshotted.

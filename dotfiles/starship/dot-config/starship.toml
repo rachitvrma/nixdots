@@ -15,6 +15,8 @@ $line_break\
 $python\
 $character"""
 
+command_timeout = 5000
+
 [directory]
 style = "blue"
 
@@ -76,40 +78,40 @@ detect_files = []
 
 [palettes.noctalia]
 # Standard colors
-blue = "#7daea3"
-red = "#ea6962"
-green = "#a9b665"
-yellow = "#d8a657"
-cyan = "#89b482"
-magenta = "#d3869b"
-white = "#d4be98"
-black = "#7c6f64"
+blue      = "#7daea3"
+red       = "#ea6962"
+green     = "#a9b665"
+yellow    = "#d8a657"
+cyan      = "#89b482"
+magenta   = "#d3869b"
+white     = "#d4be98"
+black     = "#7c6f64"
 
 # Extended palette (Catppuccin-compatible names)
 rosewater = "#d8a657"
-flamingo = "#ea6962"
-pink = "#d3869b"
-mauve = "#d3869b"
-maroon = "#ea6962"
-peach = "#d8a657"
-teal = "#89b482"
-sky = "#89b482"
-sapphire = "#7daea3"
-lavender = "#d3869b"
+flamingo  = "#ea6962"
+pink      = "#d3869b"
+mauve     = "#d3869b"
+maroon    = "#ea6962"
+peach     = "#d8a657"
+teal      = "#89b482"
+sky       = "#89b482"
+sapphire  = "#7daea3"
+lavender  = "#d3869b"
 
 # Text shades
-text = "#d4be98"
-subtext1 = "#d4be98"
-subtext0 = "#928374"
+text      = "#d4be98"
+subtext1  = "#d4be98"
+subtext0  = "#928374"
 
 # Surface shades
-overlay2 = "#928374"
-overlay1 = "#928374"
-overlay0 = "#7c6f64"
-surface2 = "#7c6f64"
-surface1 = "#7c6f64"
-surface0 = "#141617"
-base = "#141617"
-mantle = "#141617"
-crust = "#141617"
+overlay2  = "#928374"
+overlay1  = "#928374"
+overlay0  = "#7c6f64"
+surface2  = "#7c6f64"
+surface1  = "#7c6f64"
+surface0  = "#141617"
+base      = "#141617"
+mantle    = "#141617"
+crust     = "#141617"
 # <<< NOCTALIA STARSHIP PALETTE <<<

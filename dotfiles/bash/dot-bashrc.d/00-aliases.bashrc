@@ -1,12 +1,13 @@
-# -*- mode: sh; sh-shell: bash -*-
-if have eza; then
-  alias ls='eza --group-directories-first --header --color=auto --icons=auto'
-  alias lt='eza --tree --group-directories-first --color=auto --icons=auto'
+# vim: set ft=bash:
+if have lsd; then
+  alias ls='lsd --group-directories-first --header'
+  alias lt='ls --tree'
 fi
 
 alias l='ls -l'
 alias ll='ls -l'
-alias la='ls -al'
+alias la='ls -a'
+alias lla='ls -al'
 
 alias rm='rm -i'
 alias cp='cp -i'
@@ -14,9 +15,11 @@ alias mv='mv -i'
 
 alias ..='cd ..'
 alias ...='cd ../..'
-alias ex='vim'
-alias vi='vim'
-alias nano='vim'
+alias vim='nvim'
+alias ex='nvim'
+alias vi='nvim'
+alias nano='nvim'
+alias ovim='/run/current-system/sw/bin/vim'
 
 if have bat; then
   alias cat='bat --paging=never'
