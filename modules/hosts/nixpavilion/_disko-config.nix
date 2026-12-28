@@ -25,6 +25,10 @@
                 # Interactive passphrase prompt. For unattended installs use passwordFile.
                 settings = {
                   allowDiscards = true;
+                  crypttabExtraOpts = [
+                    "tpm2-device=auto"
+                    "tpm2-measure-pcr=yes"
+                  ];
                 };
                 content = {
                   type = "btrfs";
@@ -75,5 +79,3 @@
     };
   };
 }
-
-
