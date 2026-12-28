@@ -10,10 +10,13 @@
 
       settings = {
         devices.phone.id = "YCL4FB7-NNKG7GU-572LNJB-KJYBM7O-CUKKMOU-QXYKICW-KIHX2TQ-SDSQOQW";
-        folders.org = {
-          path = "/home/krish/org";
+        folders.Notes = {
+          path = "/home/krish/Notes";
           devices = [ "phone" ];
-          ignorePatterns = [ ".git" ]; # ignore .git patterns so that phone doesn't get git stuff
+          ignorePatterns = [
+            ".git"
+            ".zk"
+          ]; # ignore .git patterns so that phone doesn't get git stuff
           versioning = {
             type = "trashcan";
             params.cleanoutDays = "30";

@@ -65,6 +65,14 @@ now_if_args(function()
     "fish",
     "json",
     "just",
+    "ron",
+    -- Git specific
+    "git_config",
+    "gitignore",
+    "git_rebase",
+    "gitcommit",
+    "gitattributes",
+    "jjdescription", -- For jj commit files
     -- Add here more languages with which you want to use tree-sitter
     -- To see available languages:
     -- - Execute `:=require('nvim-treesitter').get_available()`
@@ -130,6 +138,8 @@ now_if_args(function()
     "yamlls", -- for yaml
     "bashls", -- for bash
     "fish_lsp", -- for fish
+    "zk", -- for zettelkasten notebook integration for zk-cli
+    "marksman", -- for markdown files outside of a zk notebook
   })
 end)
 
@@ -182,10 +192,10 @@ end)
 -- If you need them to work elsewhere, consider using other package managers.
 --
 -- You can use it like so:
-now_if_args(function()
-  add({ "https://github.com/mason-org/mason.nvim" })
-  require("mason").setup()
-end)
+-- now_if_args(function()
+--   add({ "https://github.com/mason-org/mason.nvim" })
+--   require("mason").setup()
+-- end)
 
 -- Beautiful, usable, well maintained color schemes outside of 'mini.nvim' and
 -- have full support of its highlight groups. Use if you don't like 'miniwinter'
@@ -201,3 +211,26 @@ end)
 --   -- Enable only one
 --   vim.cmd('color everforest')
 -- end)
+Config.on_filetype("markdown", function()
+  add({
+    "https://github.com/MeanderingProgrammer/render-markdown.nvim",
+    "https://github.com/yousefhadder/markdown-plus.nvim",
+    "https://github.com/brianhuster/live-preview.nvim",
+  })
+
+  require("render-markdown").setup({
+    completions = { lsp = { enabled = true } },
+  })
+
+  require("markdown-plus").setup({
+    -- enabled by default for markdown filetypes
+  })
+
+  require("livepreview.config").set({
+    port = 5500,
+    browser = "default",
+    dynamic_root = true,
+    sync_scroll = true,
+    picker = "mini.pick",
+  })
+end)

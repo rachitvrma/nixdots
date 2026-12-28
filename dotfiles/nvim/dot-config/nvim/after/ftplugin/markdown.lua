@@ -40,3 +40,7 @@ vim.b.minisurround_config = {
     },
   },
 }
+
+-- For cleaner render-markdown
+vim.opt_local.linebreak = true
+vim.opt_local.conceallevel = 2

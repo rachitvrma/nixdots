@@ -22,11 +22,8 @@ if have pay-respects; then
   eval "$(pay-respects bash --alias)"
 fi
 
-# fzf: options only; key bindings stay with television (Ctrl-T / Ctrl-R)
+# fzf: Source the noctalia's fzf template
 if have fzf; then
-  export FZF_DEFAULT_OPTS='--height 40% --prompt ⟫ '
-
-  # Also, source the noctalia template if it exists
   [ -f ~/.config/fzf/themes/noctalia.sh ] && source ~/.config/fzf/themes/noctalia.sh
 fi
 
@@ -47,5 +44,20 @@ fi
 
 # Zoxide (keep last)
 if have zoxide; then
+  # Zoxide uses it's own fzf defaults
+  export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS \
+  --height=45% \
+  --layout=reverse \
+  --border=rounded \
+  --border-label=' zoxide ' \
+  --border-label-pos=3 \
+  --prompt='⟫ ' \
+  --pointer='▌' \
+  --marker='✓' \
+  --info=inline-right \
+  --preview='lsd --tree --depth=2 --group-directories-first --color=always --icon=always {2..}' \
+  --preview-window='right:50%:border-rounded:wrap' \
+  --bind='ctrl-/:toggle-preview'"
+
   eval "$(zoxide init bash)"
 fi

@@ -154,7 +154,8 @@ find "$HOME" \
     -name '*.pre-stow' -prune -exec rm -rf -- {} +
 ```
 
-**Note:** Review the results of the view command before deleting anything. Permanent deletion cannot be undone.
+> [!note]
+> Review the results of the view command before deleting anything. Permanent deletion cannot be undone.
 
 To empty the entire trash instead (not just Stow backups):
 

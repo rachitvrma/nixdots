@@ -11,7 +11,7 @@
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
 # Open dmenu applications here
-"Mod+B" = "spawn systemd-run --user firefox"
+"Mod+B" = "spawn systemd-run --user qutebrowser"
 
 # Focus and movement
 "Mod+Left" = "window-focus-left"

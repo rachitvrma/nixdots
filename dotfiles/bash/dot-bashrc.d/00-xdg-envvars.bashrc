@@ -11,3 +11,9 @@ export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 export CARGO_HOME="${CARGO_HOME:-$XDG_DATA_HOME/cargo}"
 export LESSHISTFILE="$XDG_STATE_HOME/less/history"
 mkdir -p "${LESSHISTFILE%/*}"
+
+# export MPD_HOST
+export MPD_HOST="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/mpd/socket"
+
+# Fzf defaults
+export FZF_DEFAULT_OPTS_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/fzf/fzfrc"

@@ -53,6 +53,31 @@
               RestartSec = 1;
             };
           };
+
+          # MPD systemd user
+          mpd = {
+            description = "Music Player Daemon";
+            after = [ "pipewire.service" ];
+            wantedBy = [ "default.target" ];
+            serviceConfig = {
+              ExecStartPre = [
+                "${pkgs.coreutils}/bin/mkdir -p %h/.local/share/mpd/playlists %h/.local/state/mpd %t/mpd"
+              ];
+              ExecStart = "${lib.getExe pkgs.mpd} --no-daemon";
+              Restart = "on-failure";
+            };
+          };
+          # MPD mpris protocol
+          mpd-mpris = {
+            description = "MPD MPRIS bridge";
+            after = [ "mpd.service" ];
+            requires = [ "mpd.service" ];
+            wantedBy = [ "default.target" ];
+            serviceConfig = {
+              ExecStart = "${lib.getExe pkgs.mpd-mpris} -network unix -host %t/mpd/socket -no-instance";
+              Restart = "on-failure";
+            };
+          };
         };
 
         timers.trash-empty = {

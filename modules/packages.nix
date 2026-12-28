@@ -42,10 +42,11 @@
         zoxide
 
         # --- Dev & Toolchains -------------------------------------------------
-        stable.devenv
+        bash-language-server # bashls
         cargo
         direnv
         dprint
+        fish-lsp # fish_lsp
         gcc
         gh
         git-crypt
@@ -62,11 +63,13 @@
         just-formatter
         just-lsp
         lazygit
+        lua-language-server # lua_ls
         luajitPackages.tree-sitter-cli
         luarocks
+        marksman # marksman (includes its own .NET/ICU deps)
         neovim
-        nixd
         nix-direnv
+        nixd
         nixfmt
         nodejs
         phpPackages.composer
@@ -76,13 +79,18 @@
         ruby
         ruff
         rustc
+        shellcheck # bash linter (used by bashls)
         shfmt
+        stable.devenv
         stow
+        stylua # lua formatter (used by conform.nvim)
         tack
         tea
+        tombi # toml LSP/formatter
         unzip
         uv
         vim
+        vscode-langservers-extracted # jsonls (provides vscode-json-language-server)
 
         # --- Desktop, Wayland & Network TUI -----------------------------------
         bluetui
@@ -118,15 +126,18 @@
 
         # --- Media & Documents ------------------------------------------------
         aria2 # Aria2
-        python3Packages.aria2p  # Aria2 TUI
+        python3Packages.aria2p # Aria2 TUI
         atomicparsley
         cava
+        ffmpeg-full # for ffmpeg and ffprobe commands
         gelasio
         hunspell
         hunspellDicts.en_US
         imagemagick
         libreoffice
-        mpd
+        mpc # CLI interface for mpd
+        mpd # Music Player daemon
+        mpd-mpris # For the media keys
         (mpv.override {
           mpv-unwrapped = pkgs.mpv-unwrapped.override {
             ffmpeg = pkgs.ffmpeg-full;
@@ -146,10 +157,12 @@
         })
         pandoc
         pinta
+        python3Packages.mutagen # Handle metadata
         resvg
         rmpc
         swayimg
         timr-tui
+        typst # For typst backend engine for pdf files
         wiremix
         yt-dlp
         zathura
@@ -179,7 +192,6 @@
         nix-output-monitor
         nix-search-tv
         nix-your-shell
-        pass-wayland
         gopass # A better pass alternative
         libsecret # For the secret-tool command
         pinentry-egui
