@@ -1,0 +1,18 @@
+directory: ~/Music
+library: ~/.local/share/beets/library.db
+
+import:
+  copy: no
+  move: yes      # move imported files into ~/Music cleanly
+  write: yes     # write corrected tags to the audio files
+
+plugins:
+  - musicbrainz
+  - fetchart
+  - embedart
+  - lyrics
+
+paths:
+  default: $albumartist/$album%aunique{}/$track $title
+  singleton: Non-Album/$artist/$title
+  comp: Compilations/$album%aunique{}/$track $title

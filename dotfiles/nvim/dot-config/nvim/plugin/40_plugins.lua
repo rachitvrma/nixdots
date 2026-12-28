@@ -165,7 +165,7 @@ later(function()
     },
     -- Map of filetype to formatters
     -- Make sure that necessary CLI tool is available
-    formatters_by_ft = { lua = { "stylua" }, nix = { "nixfmt" } },
+    formatters_by_ft = { lua = { "stylua" }, nix = { "nixfmt" }, markdown = { "dprint" } },
   })
 end)
 

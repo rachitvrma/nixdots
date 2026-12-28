@@ -91,6 +91,7 @@
         uv
         vim
         vscode-langservers-extracted # jsonls (provides vscode-json-language-server)
+        yaml-language-server # yamlls for neovim
 
         # --- Desktop, Wayland & Network TUI -----------------------------------
         bluetui
@@ -126,6 +127,7 @@
 
         # --- Media & Documents ------------------------------------------------
         aria2 # Aria2
+        beets # Tag your music
         python3Packages.aria2p # Aria2 TUI
         atomicparsley
         cava
