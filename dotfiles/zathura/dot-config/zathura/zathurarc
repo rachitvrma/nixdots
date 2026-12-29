@@ -17,50 +17,48 @@ set synctex true
 
 set font "monospace 10"
 
-# set synctex-editor-command	"emacsclient +%{line} %{input}"
-
 set recolor                 "true"
 set recolor-reverse-video   "true"
 set recolor-keephue         "true"
 
-" Search
+# Search
 set incremental-search true
 set search-hadjust true
 
-" -----------------------------------------------------------------------------
-" Zathura mappings
-" -----------------------------------------------------------------------------
-" remove status bar
+# -----------------------------------------------------------------------------
+# Zathura mappings
+# -----------------------------------------------------------------------------
+# remove status bar
 set guioptions none
-" Zoom in/out
+# Zoom in/out
 map [normal]     z zoom in
 map [normal]     Z zoom out
 map [fullscreen] z zoom in
 map [fullscreen] Z zoom out
 
-" Toggle mode
+# Toggle mode
 map [normal]     D toggle_page_mode
 map [fullscreen] D toggle_page_mode
 
-" Scroll
+# Scroll
 map [normal]     u scroll half-up
 map [normal]     d scroll half-down
 map [fullscreen] u scroll half-up
 map [fullscreen] d scroll half-down
 
-" Fullscreen
+# Fullscreen
 map [normal]     f toggle_fullscreen
 map [fullscreen] f toggle_fullscreen
 
-" Reload
+# Reload
 map [normal]     <C-r> reload
 map [fullscreen] <C-r> reload
 
-" Status bar
+# Status bar
 map [normal]     b toggle_statusbar
 map [fullscreen] b toggle_statusbar
 
-" Set width as in mupdf
+# Set width as in mupdf
 map [normal]     H adjust_window best-fit
 map [normal]     W adjust_window width
 map [fullscreen] H adjust_window best-fit

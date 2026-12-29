@@ -183,7 +183,14 @@
             "enabled": false
         },
         "FakeNitro": {
-            "enabled": true
+            "enabled": true,
+            "enableStickerBypass": true,
+            "enableStreamQualityBypass": true,
+            "enableEmojiBypass": true,
+            "enableClipsBypass": true,
+            "enableFavoritesBypass": true,
+            "transformEmojis": true,
+            "transformStickers": true
         },
         "FakeProfileThemes": {
             "enabled": false
@@ -761,7 +768,8 @@
             "enableAutoCorrect": false,
             "gifPickerTyping": false,
             "noBulletPoints": false,
-            "accountStandingButton": false
+            "accountStandingButton": false,
+            "undoGifUnfavorite": false
         },
         "EquibopStreamFixes": {
             "enabled": false
@@ -956,7 +964,7 @@
             "enabled": false
         },
         "NewPluginsManager": {
-            "enabled": true
+            "enabled": false
         },
         "NoNitroUpsell": {
             "enabled": false
@@ -1224,9 +1232,6 @@
         "VesktopPatches": {
             "enabled": true
         },
-        "EditUsers": {
-            "enabled": true
-        },
         "BetterTimeMention": {
             "enabled": true
         },
@@ -1241,6 +1246,42 @@
         },
         "EquicordHelper": {
             "enabled": true
+        },
+        "EditEverything": {
+            "enabled": true
+        },
+        "AutoDNDWhilePlaying": {
+            "enabled": false
+        },
+        "AutoWatchStreams": {
+            "enabled": false
+        },
+        "BetterGifLoad": {
+            "enabled": false
+        },
+        "HideGroupDMs": {
+            "enabled": false
+        },
+        "LastOnline": {
+            "enabled": false
+        },
+        "MobilePush": {
+            "enabled": false
+        },
+        "NoticeDismisser": {
+            "enabled": false
+        },
+        "RandomEntranceSounds": {
+            "enabled": false
+        },
+        "ReactionSearch": {
+            "enabled": false
+        },
+        "RoleColorPalette": {
+            "enabled": false
+        },
+        "SearchEverywhere": {
+            "enabled": false
         }
     },
     "uiElements": {
@@ -1258,8 +1299,10 @@
         "authenticated": false,
         "url": "https://cloud.equicord.org/",
         "settingsSync": false,
-        "settingsSyncVersion": 1797873855671
+        "settingsSyncVersion": 1798700772048
     },
     "enableBackgroundRendering": false,
-    "disableBackgroundOptimization": true
+    "disableBackgroundOptimization": true,
+    "blockPhoenix": true,
+    "minimizeOnClose": false
 }

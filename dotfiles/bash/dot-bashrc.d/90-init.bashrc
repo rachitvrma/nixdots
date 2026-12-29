@@ -42,6 +42,11 @@ if have devenv; then
   eval "$(devenv hook bash)"
 fi
 
+if have vivid; then
+  # shellcheck disable=SC2155
+  export LS_COLORS="$(vivid generate gruvbox-dark-hard)"
+fi
+
 # Zoxide (keep last)
 if have zoxide; then
   # Zoxide uses it's own fzf defaults
@@ -55,7 +60,7 @@ if have zoxide; then
   --pointer='▌' \
   --marker='✓' \
   --info=inline-right \
-  --preview='lsd --tree --depth=2 --group-directories-first --color=always --icon=always {2..}' \
+  --preview='eza --tree --level 2 --group-directories-first --color=always --icons=always 2..}' \
   --preview-window='right:50%:border-rounded:wrap' \
   --bind='ctrl-/:toggle-preview'"
 

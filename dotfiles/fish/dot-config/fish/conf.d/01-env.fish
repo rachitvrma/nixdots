@@ -16,3 +16,8 @@ end
 
 set -gx EDITOR nvim
 set -gx VISUAL $EDITOR
+
+# Set LS_COLORS
+if command -q vivid
+    set -gx LS_COLORS (vivid generate gruvbox-dark-hard)
+end

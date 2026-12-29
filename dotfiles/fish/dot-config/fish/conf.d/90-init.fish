@@ -29,7 +29,7 @@ set -gx _ZO_FZF_OPTS "$FZF_DEFAULT_OPTS \
   --pointer='▌' \
   --marker='✓' \
   --info=inline-right \
-  --preview='lsd --tree --depth=2 --group-directories-first --color=always --icon=always {2..}' \
+  --preview='eza --tree --level 2 --group-directories-first --color=always --icons=always {2..}' \
   --preview-window='right:50%:border-rounded:wrap' \
   --bind='ctrl-/:toggle-preview'"
 

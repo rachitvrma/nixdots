@@ -39,7 +39,7 @@
 | Dev environments         | direnv + nix-direnv, devenv                |                             |
 | Fuzzy finding            | fzf, television                            |                             |
 | Search                   | ripgrep, fd, locate                        |                             |
-| Navigation and listing   | zoxide, lsd, bat                           |                             |
+| Navigation and listing   | zoxide, eza, bat                           |                             |
 | System monitor           | btop, bottom, htop                         |                             |
 | Disk usage               | gdu                                        |                             |
 | Trash                    | trash-cli                                  | Emptied after 30 days       |

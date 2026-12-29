@@ -30,11 +30,30 @@ cat /mnt/etc/ssh/ssh_host_ed25519_key.pub
 Put that public key in `agenix-rules.nix` as `nixpavilion`, then rekey and return to the install:
 
 ```bash
-cd ~/nixos/modules/agenix/secrets
+cd ~/etc/nixos/modules/agenix/secrets
 env RULES=./agenix-rules.nix nix --experimental-features "nix-command flakes" \
   run github:ryantm/agenix -- -r -i /path/to/id_ed25519
-cd ~/nixos
+cd ~/etc/nixos
 git add modules/agenix
 ```
 
 If both private keys are lost, the secret cannot be decrypted. Delete the `.age` file and create it again with `agenix -e`. It must contain `ADMIN_USERNAME=...` and `ADMIN_PASSWORD=...`.
+
+## Taskwarrior Set Up
+
+Create a random `uuid` using `uuidgen` command.
+```bash
+uuidgen
+```
+
+Then create an encryption secret using this `openssl` command.
+```bash
+openssl rand -base64 32
+```
+
+Put those both values in `~/.config/task/sync.taskrc` along with the URL.
+```conf
+sync.server.url=http://127.0.0.1:10222
+sync.server.client_id=<YOUR_UUID_HERE>
+sync.encryption_secret=<YOUR_ENCRYPTION_SECRET>
+```

@@ -6,5 +6,6 @@
 
 config_version: 2
 settings:
-  input.match_counts:
-    global: false
+  content.notifications.enabled:
+    https://gemini.google.com: true
+    https://www.youtube.com: false

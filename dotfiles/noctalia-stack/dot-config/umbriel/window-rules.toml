@@ -86,9 +86,9 @@ match.app_id = "^org.gnome.Multiwriter"
 default_floating = true
 default_floating_size_px = { width = 560, height = 220 }
 
-# Open lone kitty windows in maximized modes
+# Open lone kitty and qutebrowser windows in maximized modes
 [[window_rule]]
-match.app_id = "^kitty$"
+match.app_id = [ "^kitty$", "^org[.]qutebrowser[.]qutebrowser$" ]
 match.is_alone = true
 default_maximize = true
 default_scrolling_extent = 0.8

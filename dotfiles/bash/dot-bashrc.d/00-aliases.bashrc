@@ -1,7 +1,16 @@
 # vim: set ft=bash:
-if have lsd; then
-  alias ls='lsd --group-directories-first --header'
-  alias lt='ls --tree'
+if have eza; then
+  alias ls='eza --group-directories-first --icons=auto'
+  alias l='ls -l'
+  alias ll='ls -l --header --git'
+  alias la='ls -a'
+  alias lla='ls -al --header --git'
+  alias lt='ls --tree --level=2 --git-ignore'
+else
+  alias l='ls -l'
+  alias ll='ls -lh'
+  alias la='ls -a'
+  alias lla='ls -lah'
 fi
 
 alias l='ls -l'
@@ -19,7 +28,7 @@ alias vim='nvim'
 alias ex='nvim'
 alias vi='nvim'
 alias nano='nvim'
-alias ovim='/run/current-system/sw/bin/vim'
+[[ -x /run/current-system/sw/bin/vim ]] && alias ovim='/run/current-system/sw/bin/vim'
 
 if have bat; then
   alias cat='bat --paging=never'

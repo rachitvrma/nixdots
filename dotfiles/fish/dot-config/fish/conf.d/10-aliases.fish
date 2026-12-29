@@ -1,26 +1,34 @@
 status is-interactive; or return
 
-if command -q lsd
-    alias ls 'lsd --group-directories-first --header'
-    alias lt 'ls --tree'
+# --- Safe defaults & transparent wrappers (keep as alias) ---
+if command -q eza
+    alias ls 'eza --group-directories-first --icons=auto'
+    abbr -a l 'ls -l'
+    abbr -a ll 'ls -l --header --git'
+    abbr -a la 'ls -a'
+    abbr -a lla 'ls -al --header --git'
+    abbr -a lt 'ls --tree --level=2 --git-ignore'
+else
+    abbr -a l 'ls -l'
+    abbr -a ll 'ls -lh'
+    abbr -a la 'ls -a'
+    abbr -a lla 'ls -lah'
 end
-alias l 'ls -l'
-alias ll 'ls -l'
-alias la 'ls -a'
-alias lla 'ls -al'
 
 alias rm 'rm -i'
 alias cp 'cp -i'
 alias mv 'mv -i'
 
-alias .. 'cd ..'
-alias ... 'cd ../..'
 for name in vim vi ex nano
     alias $name nvim
 end
-alias ovim /run/current-system/sw/bin/vim
+test -x /run/current-system/sw/bin/vim; and alias ovim /run/current-system/sw/bin/vim
 
 command -q bat; and alias cat 'bat --paging=never'
-command -q fastfetch; and alias ff fastfetch
 command -q sl; and alias sl 'sl -dFGl'
 command -q btop; and alias btop 'btop --force-utf'
+
+# --- Shortcuts (expand inline via abbr) ---
+abbr -a .. 'cd ..'
+abbr -a ... 'cd ../..'
+command -q fastfetch; and abbr -a ff fastfetch

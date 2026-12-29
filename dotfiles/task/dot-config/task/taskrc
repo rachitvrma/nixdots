@@ -25,3 +25,5 @@ include bubblegum-256.theme
 #include solarized-dark-256.theme
 #include solarized-light-256.theme
 #include no-color.theme
+
+include ~/.config/task/sync.taskrc

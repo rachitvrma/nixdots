@@ -11,6 +11,16 @@ plugins:
   - fetchart
   - embedart
   - lyrics
+  - mpdupdate
+
+mpd:
+  host: /run/user/1000/mpd/socket
+
+lyrics:
+  sources: lrclib genius musixmatch
+  synced: yes
+  auto: yes
+  local: yes
 
 paths:
   default: $albumartist/$album%aunique{}/$track $title

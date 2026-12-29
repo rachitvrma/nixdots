@@ -54,18 +54,20 @@ now_if_args(function()
   -- for the installation to finish before opening a file for added language(s).
   local languages = {
     -- These are already pre-installed with Neovim. Used as an example.
-    "diff",
-    "lua",
-    "markdown",
-    "vimdoc",
-    "nix",
     "bash",
-    "toml",
-    "yaml",
+    "diff",
     "fish",
     "json",
     "just",
+    "lua",
+    "markdown",
+    "nix",
+    "python",
     "ron",
+    "toml",
+    "typst", -- typst
+    "vimdoc",
+    "yaml",
     -- Git specific
     "git_config",
     "gitignore",
@@ -140,6 +142,9 @@ now_if_args(function()
     "fish_lsp", -- for fish
     "zk", -- for zettelkasten notebook integration for zk-cli
     "marksman", -- for markdown files outside of a zk notebook
+    "tinymist", -- for typst
+    "ty", -- for python
+    "ruff", -- linting support for python
   })
 end)
 
@@ -232,5 +237,16 @@ Config.on_filetype("markdown", function()
     dynamic_root = true,
     sync_scroll = true,
     picker = "mini.pick",
+  })
+end)
+
+Config.on_filetype("typst", function()
+  add({ "https://github.com/chomosuke/typst-preview.nvim" })
+
+  require("typst-preview").setup({
+    dependencies_bin = {
+      tinymist = "tinymist",
+      websocat = "websocat",
+    },
   })
 end)

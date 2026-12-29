@@ -20,6 +20,7 @@
         bat
         carapace
         chafa
+        eza # ls icons and stuff
         fastfetch
         fd
         figlet
@@ -27,7 +28,6 @@
         fzf
         jdupes
         gdu
-        lsd
         pay-respects
         ripgrep
         sl
@@ -35,6 +35,7 @@
         tealdeer
         stable.television
         trash-cli
+        vivid # LS_COLOR generator
         w3m
         wget
         wgetpaste
@@ -77,7 +78,7 @@
         python3
         python3Packages.pynvim
         ruby
-        ruff
+        ruff # Python linting support
         rustc
         shellcheck # bash linter (used by bashls)
         shfmt
@@ -87,8 +88,9 @@
         tack
         tea
         tombi # toml LSP/formatter
+        ty # Python LSP server built in Rust
         unzip
-        uv
+        uv # Python tooling/dev environment package manager
         vim
         vscode-langservers-extracted # jsonls (provides vscode-json-language-server)
         yaml-language-server # yamlls for neovim
@@ -102,6 +104,7 @@
         kitty
         libnotify
         lxmenu-data
+        openssl # For openssl commands
         shared-mime-info
         speedtest-cli
         wl-clipboard
@@ -164,7 +167,9 @@
         rmpc
         swayimg
         timr-tui
+        tinymist # LSP for typst
         typst # For typst backend engine for pdf files
+        websocat # For tinymist preview
         wiremix
         yt-dlp
         zathura
@@ -243,8 +248,30 @@
 
       # Locate service for locate commands
       # uses plocate by default
-      services.locate = {
-        enable = true;
+      services = {
+        locate = {
+          enable = true;
+        };
+
+        # Sync taskwarrior tasks
+        taskchampion-sync-server = {
+          enable = true;
+          host = "0.0.0.0"; # listen on all interfaces (LAN + hotspot)
+          port = 10222;
+          openFirewall = true; # opens TCP 10222 automatically
+          # Optional: restrict to only your client UUID
+          # allowClientIds = [ "UUID_HERE" ];
+        };
+
+        # Enables http://<your-hostname>.local:10222 on the same Wi-Fi network
+        avahi = {
+          enable = true;
+          nssmdns4 = true;
+          settings.publish = {
+            disable-publishing = false;
+            publish-addresses = true;
+          };
+        };
       };
 
       xdg.terminal-exec = {

@@ -42,7 +42,7 @@ Existing files that would conflict are renamed to `*.pre-stow`.
 - `jj`
 - `kitty`
 - `lazygit`
-- `lsd`
+- `eza`
 - `matplotlib`
 - `mimeapps`
 - `mpd`
