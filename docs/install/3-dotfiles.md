@@ -12,8 +12,8 @@ Log out and back in so environment variables and the desktop config load.
 
 Check:
 
-- [ ] `Mod+Return` opens kitty with fish
-- [ ] `echo $EDITOR` prints `nvim`
+- [ ] `Mod+Return` opens foot(client) with bash
+- [ ] `echo $EDITOR` prints `emacsclient -c ""`
 - [ ] Neovim finishes downloading plugins on first launch
 
 Review any `*.pre-stow` files, see [maintenance](../maintenance.md).

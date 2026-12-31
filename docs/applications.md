@@ -5,16 +5,15 @@
 | Compositor               | Umbriel                                    | Config in `noctalia-stack`  |
 | Desktop shell / launcher | Noctalia                                   | Bar, launcher, screenshots  |
 | Login greeter            | noctalia-greeter                           |                             |
-| Terminal                 | kitty                                      | `Mod+Return` or `Mod+T`     |
-| Shell                    | fish (inside kitty), bash                  |                             |
-| Prompt                   | Starship                                   |                             |
-| Editor (`EDITOR`)        | Neovim                                     |                             |
+| Terminal                 | foot                                       | `Mod+Return` or `Mod+T`     |
+| Shell                    | bash                                       |                             |
+| Editor (`EDITOR`)        | Emacs (client)                                     |                             |
 | Browser (default)        | Firefox                                    | Handles links and HTML      |
-| Browser (keyboard)       | qutebrowser                                | `Mod+B`                     |
-| Text browser             | w3m                                        |                             |
-| Email                    | aerc                                       | Gmail, password from gopass |
-| RSS                      | eilmeldung                                 | Miniflux backend            |
-| Tasks + agenda           | Taskwarrior, taskwarrior-tui               |                             |
+| Browser (keyboard)       | Nyxt                                | `Mod+B`                     |
+| Text browser             | ewww                                         |                             |
+| Email                    | GNUs                                       | Gmail, password from gopass |
+| RSS                      | Newsticker (Emacs)                                 | Miniflux backend            |
+| Tasks + agenda           | Org-Mode               |                             |
 | Notes                    | zk                                         | `~/Notes`, Zettelkasten     |
 | Notes sync               | Syncthing                                  | Laptop and phone            |
 | Passwords                | gopass                                     | pass-compatible store       |

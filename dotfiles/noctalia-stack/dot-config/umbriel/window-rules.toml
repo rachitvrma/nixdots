@@ -10,12 +10,12 @@
 blur_optimized = true
 
 [[window_rule]]
-match.app_id = ["^kitty"]
+match.app_id = ["^foot"]
 blur = true
 
 [[window_rule]]
-match.app_id = "^kitty"
-match.title = "^flying_kitty"
+match.app_id = "^foot"
+match.title = "^flying_foot"
 default_floating_size_px = { width = 1020, height = 800 }
 
 [[window_rule]]
@@ -78,7 +78,7 @@ default_floating = true
 default_floating_size_px = { width = 560, height = 220 }
 
 [[window_rule]]
-match.app_id = ["^firefox$", "^equibop$"]
+match.app_id = ["^firefox$", "^equibop$", "^emacs$"]
 default_maximize = true
 
 [[window_rule]]
@@ -86,9 +86,9 @@ match.app_id = "^org.gnome.Multiwriter"
 default_floating = true
 default_floating_size_px = { width = 560, height = 220 }
 
-# Open lone kitty and qutebrowser windows in maximized modes
+# Open lone foot and nyxt windows in maximized modes
 [[window_rule]]
-match.app_id = [ "^kitty$", "^org[.]qutebrowser[.]qutebrowser$" ]
+match.app_id = [ "^foot$", "^nyxt$" ]
 match.is_alone = true
 default_maximize = true
 default_scrolling_extent = 0.8

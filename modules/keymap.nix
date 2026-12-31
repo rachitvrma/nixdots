@@ -1,5 +1,5 @@
 let
-  commonKeymap = "caps:swapescape";
+  commonKeymap = "ctrl:swapcaps";
 in
 {
   flake.nixosModules.keymap = {

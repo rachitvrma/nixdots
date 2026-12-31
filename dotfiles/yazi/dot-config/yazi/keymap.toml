@@ -1,6 +1,0 @@
-# keymap.toml
-[[mgr.prepend_keymap]]
-on   = "<C-w>"
-for  = "linux"
-run  = "shell -- noctalia msg wallpaper-set %s1"
-desc = "Set hovered file as wallpaper"

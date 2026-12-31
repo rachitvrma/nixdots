@@ -15,6 +15,7 @@
           noto-fonts-cjk-serif
           noto-fonts-color-emoji
           cantarell-fonts
+          symbola # Fallback fonts for Emacs
         ];
 
         fontDir.enable = true;

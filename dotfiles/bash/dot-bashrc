@@ -41,7 +41,7 @@ fi
 
 export PATH
 
-export EDITOR="nvim"
+export EDITOR="emacsclient -c"
 export VISUAL="$EDITOR"
 
 # Uncomment the following line if you don't like systemctl's auto-paging feature:

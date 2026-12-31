@@ -1,4 +1,3 @@
-{ inputs, ... }:
 {
   flake.nixosModules.packages =
     { pkgs, ... }:
@@ -19,8 +18,6 @@
         # --- Shells & CLI -----------------------------------------------------
         bat
         carapace
-        chafa
-        eza # ls icons and stuff
         fastfetch
         fd
         figlet
@@ -31,15 +28,10 @@
         pay-respects
         ripgrep
         sl
-        starship
         tealdeer
-        stable.television
         trash-cli
-        vivid # LS_COLOR generator
-        w3m
         wget
         wgetpaste
-        yazi
         zoxide
 
         # --- Dev & Toolchains -------------------------------------------------
@@ -47,7 +39,6 @@
         cargo
         direnv
         dprint
-        fish-lsp # fish_lsp
         gcc
         gh
         git-crypt
@@ -56,19 +47,17 @@
         gitingest
         gnumake
         go
-        jjui
         jq
         jujutsu
         julia-bin
         just
         just-formatter
         just-lsp
-        lazygit
+        keep-sorted # Language agnostic formatter
         lua-language-server # lua_ls
         luajitPackages.tree-sitter-cli
         luarocks
         marksman # marksman (includes its own .NET/ICU deps)
-        neovim
         nix-direnv
         nixd
         nixfmt
@@ -76,24 +65,25 @@
         phpPackages.composer
         pnpm
         python3
-        python3Packages.pynvim
         ruby
         ruff # Python linting support
         rustc
         shellcheck # bash linter (used by bashls)
         shfmt
         stable.devenv
+        statix # Linting for Nix
         stow
-        stylua # lua formatter (used by conform.nvim)
+        stylua # lua formatter
         tack
         tea
         tombi # toml LSP/formatter
+        treefmt # A formatter used by many projects
         ty # Python LSP server built in Rust
         unzip
         uv # Python tooling/dev environment package manager
         vim
         vscode-langservers-extracted # jsonls (provides vscode-json-language-server)
-        yaml-language-server # yamlls for neovim
+        yaml-language-server # yamlls
 
         # --- Desktop, Wayland & Network TUI -----------------------------------
         bluetui
@@ -101,7 +91,6 @@
         ddcutil
         ddcutil-service
         impala # For connecting to wifi networks
-        kitty
         libnotify
         lxmenu-data
         openssl # For openssl commands
@@ -111,27 +100,16 @@
         xdg-terminal-exec
         xdg-user-dirs
         xdg-user-dirs-gtk
+        foot # Terminal emulator
 
         # --- Browsers, Chat, Mail --------------------------------------------
-        aerc
         equibop
         firefox
-        iamb
-        qutebrowser
-        weechat
-
-        # ---- Tasks , Agenda and Notes -----------------------------------
-        stable.taskwarrior3 # taskwarrior cli
-        taskwarrior-tui # taskwarrior TUI
-        zk # Zettelkasten Notes system
-
-        # ---- RSS and News
-        eilmeldung # Used with miniflux as the backend
+        nyxt
 
         # --- Media & Documents ------------------------------------------------
         aria2 # Aria2
         beets # Tag your music
-        python3Packages.aria2p # Aria2 TUI
         atomicparsley
         cava
         ffmpeg-full # for ffmpeg and ffprobe commands
@@ -140,9 +118,6 @@
         hunspellDicts.en_US
         imagemagick
         libreoffice
-        mpc # CLI interface for mpd
-        mpd # Music Player daemon
-        mpd-mpris # For the media keys
         (mpv.override {
           mpv-unwrapped = pkgs.mpv-unwrapped.override {
             ffmpeg = pkgs.ffmpeg-full;
@@ -164,9 +139,7 @@
         pinta
         python3Packages.mutagen # Handle metadata
         resvg
-        rmpc
         swayimg
-        timr-tui
         tinymist # LSP for typst
         typst # For typst backend engine for pdf files
         websocat # For tinymist preview
@@ -176,8 +149,6 @@
 
         # --- System, Disks & Android ------------------------------------------
         android-tools
-        bottom
-        btop
         caligula
         htop
         ntfsprogs
@@ -227,14 +198,6 @@
           enable = true;
           completion.enable = true;
         };
-        fish = {
-          enable = true;
-          vendor = {
-            functions.enable = true;
-            completions.enable = true;
-            config.enable = true;
-          };
-        };
       };
 
       # Mandoc instead of man-db
@@ -253,14 +216,14 @@
           enable = true;
         };
 
-        # Sync taskwarrior tasks
-        taskchampion-sync-server = {
+        emacs = {
           enable = true;
-          host = "0.0.0.0"; # listen on all interfaces (LAN + hotspot)
-          port = 10222;
-          openFirewall = true; # opens TCP 10222 automatically
-          # Optional: restrict to only your client UUID
-          # allowClientIds = [ "UUID_HERE" ];
+          package =
+            with pkgs;
+            ((emacsPackagesFor emacs-pgtk).emacsWithPackages (epkgs: [
+              epkgs.vterm
+              epkgs.jinx
+            ]));
         };
 
         # Enables http://<your-hostname>.local:10222 on the same Wi-Fi network
@@ -276,7 +239,7 @@
 
       xdg.terminal-exec = {
         enable = true;
-        settings.default = [ "kitty.desktop" ];
+        settings.default = [ "footserver.desktop" ];
       };
 
       environment = {

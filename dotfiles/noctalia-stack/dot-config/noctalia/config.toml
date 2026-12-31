@@ -126,7 +126,7 @@ auto_hide = false
 background_opacity = 0.8999999798834324
 enabled = true
 launcher_position = "end"
-pinned = ["firefox", "kitty", "equibop", "dev.noctalia.luciole", "org.qutebrowser.qutebrowser"]
+pinned = ["firefox", "footclient", "equibop", "dev.noctalia.luciole", "nyxt"]
 position = "bottom"
 reserve_space = false
 show_dots = true
@@ -376,7 +376,7 @@ source = "custom"
 wallpaper_scheme = "m3-content"
 
 [theme.templates]
-builtin_ids = ["btop", "cava", "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel"]
+builtin_ids = ["btop", "cava", "emacs", "gtk3", "gtk4", "foot", "luciole", "qt", "umbriel"]
 community_ids = ["pywalfox", "qutebrowser", "discord", "iamb", "libreoffice", "fastfetch", "zathura", "papirus-icons", "bat", "fzf", "lazygit", "eza", "starship"]
 enable_builtin_templates = true
 
@@ -497,7 +497,7 @@ item_spacing = 4
 label_source = "name"
 occupied_color = "secondary"
 only_active_workspace = true
-pinned = ["firefox", "kitty"]
+pinned = ["firefox", "footclient", "emacsclient"]
 pinned_opacity = 0.5
 prefer_symbolic_icons = false
 show_active_indicator = true

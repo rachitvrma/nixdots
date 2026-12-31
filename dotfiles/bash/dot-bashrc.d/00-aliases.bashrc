@@ -24,10 +24,10 @@ alias mv='mv -i'
 
 alias ..='cd ..'
 alias ...='cd ../..'
-alias vim='nvim'
-alias ex='nvim'
-alias vi='nvim'
-alias nano='nvim'
+alias vim='emacsclient -c'
+alias ex='emacsclient -c'
+alias vi='emacsclient -c'
+alias nano='emacsclient -c'
 [[ -x /run/current-system/sw/bin/vim ]] && alias ovim='/run/current-system/sw/bin/vim'
 
 if have bat; then

@@ -1,0 +1,532 @@
+#+TITLE: Emacs Configuration
+#+AUTHOR: Rachit
+#+PROPERTY: header-args:emacs-lisp :tangle init.el :lexical t :comments no :results silent
+#+auto_tangle: t
+#+STARTUP: overview
+
+* How this file works
+Edit only this file. =org-auto-tangle= regenerates =early-init.el= and =init.el= on every save, in a background Emacs. Blocks go to =init.el= unless their header says otherwise. No =lisp/= directory: two generated files are enough at this size.
+
+Target: Emacs 31.1 on NixOS, packages from =package.el= and =package-vc= only.
+
+First-time setup, with this file in =~/.config/emacs/= (move any =~/.emacs= or =~/.emacs.d= out of the way, since they take priority):
+
+#+begin_src sh :tangle no
+cd ~/.config/emacs
+emacs --batch -l org --eval '(org-babel-tangle-file "Config.org")'
+emacs   # first run downloads the packages
+#+end_src
+
+* Early init
+Runs before the first frame and before packages.
+
+- GC is effectively off during startup, then restored to 32 MB, which avoids many short collections while loading without leaving long pauses later.
+- =package-enable-at-startup= is nil so that =init.el= activates packages exactly once.
+- Frame parameters remove the bars before a frame is drawn, which is cheaper than turning the modes off afterwards and also applies to every =emacsclient -c= frame.
+- The native-compilation cache is redirected into =var/=, as the =no-littering= README recommends.
+
+#+begin_src emacs-lisp :tangle early-init.el
+  ;;; early-init.el --- generated from Config.org -*- lexical-binding: t; -*-
+  (setq gc-cons-threshold most-positive-fixnum)
+  (add-hook 'emacs-startup-hook
+            (lambda () (setq gc-cons-threshold (* 32 1024 1024))))
+
+  (setq package-enable-at-startup nil
+        load-prefer-newer t
+        frame-inhibit-implied-resize t
+        inhibit-startup-screen t
+        native-comp-async-report-warnings-errors 'silent)
+
+  (push '(menu-bar-lines . 0) default-frame-alist)
+  (push '(tool-bar-lines . 0) default-frame-alist)
+  (push '(vertical-scroll-bars) default-frame-alist)
+  (push '(font . "Iosevka Nerd Font-12") default-frame-alist)
+
+  (when (and (fboundp 'startup-redirect-eln-cache)
+             (native-comp-available-p))
+    (startup-redirect-eln-cache
+     (convert-standard-filename
+      (expand-file-name "var/eln-cache/" user-emacs-directory))))
+#+end_src
+
+* Package management
+=use-package= installs anything missing (=always-ensure=) but loads nothing until a hook, key or command needs it (=always-defer=). Built-in libraries are marked =:ensure nil= so an archive copy never replaces them by accident. Priorities prefer GNU and NonGNU ELPA over MELPA when a package is in several.
+
+The archive index is fetched only when there is none, so normal startups never touch the network. To upgrade, run =M-x package-upgrade-all= and =M-x package-vc-upgrade-all=. =package.el= has no lock file, so two installs on different days can get different versions.
+
+#+begin_src emacs-lisp
+;;; init.el --- generated from Config.org -*- lexical-binding: t; -*-
+(require 'package)
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
+;; (setq package-archive-priorities
+;;       '(("melpa" . 30)
+;;         ("nongnu" . 20)
+;;         ("gnu" . 10)))
+(package-initialize)
+(unless package-archive-contents
+  (package-refresh-contents))
+
+(require 'use-package)
+(setq use-package-always-ensure t
+      use-package-always-defer t)
+#+end_src
+
+* Keeping the directory clean
+=no-littering= moves state into =var/= and settings into =etc/=. It is demanded because it must set those paths before other packages read them. Customize output goes to =etc/custom.el=, so it never edits the generated =init.el=.
+
+#+begin_src emacs-lisp
+(use-package no-littering
+  :demand t
+  :config
+  (no-littering-theme-backups)
+  (setq custom-file (no-littering-expand-etc-file-name "custom.el"))
+  (load custom-file 'noerror 'nomessage))
+#+end_src
+
+* Literate tangling
+Enabled in Org buffers; it acts only on files that declare =#+auto_tangle: t=. Restart Emacs (or the daemon) to apply a tangled change.
+
+#+begin_src emacs-lisp
+(use-package org-auto-tangle
+  :hook (org-mode . org-auto-tangle-mode))
+#+end_src
+
+* Editor defaults
+- =use-short-answers=: =y= / =n= prompts.
+- =tab-always-indent= set to =complete=: TAB indents, then completes (recommended by Corfu).
+- =text-mode-ispell-word-completion= nil: Cape and Jinx cover this, without Ispell errors on NixOS.
+- =read-extended-command-predicate=: hides commands from =M-x= that do not apply to the current mode.
+- =read-process-output-max=: LSP servers send large messages, so read them in 1 MB chunks.
+
+The theme is the built-in Modus Vivendi Tinted: dark, high contrast and nothing to download. =which-key=, =savehist= (keeps completion history), =saveplace= and =recentf= are all built in and start after init.
+
+#+begin_src emacs-lisp
+  (use-package emacs
+    :ensure nil
+    :custom
+    (use-short-answers t)
+    (ring-bell-function #'ignore)
+    (indent-tabs-mode nil)
+    (tab-always-indent 'complete)
+    (text-mode-ispell-word-completion nil)
+    (read-extended-command-predicate #'command-completion-default-include-p)
+    (read-process-output-max (* 1024 1024))
+    :init
+    (load-theme 'modus-vivendi-tinted t)
+    (defun my/apply-fonts (&rest _)
+      "Set default, fixed-pitch, and variable-pitch font families."
+      (set-face-attribute 'default nil :family "Iosevka Nerd Font" :height 120)
+      (set-face-attribute 'fixed-pitch nil :family "Iosevka Nerd Font" :height 120)
+      (set-face-attribute 'variable-pitch nil :family "Iosevka Aile" :height 120))
+
+    (add-hook 'enable-theme-functions #'my/apply-fonts)
+    (my/apply-fonts)
+    (add-hook 'prog-mode-hook #'display-line-numbers-mode)
+    (add-hook 'prog-mode-hook #'electric-pair-local-mode)
+    (add-hook 'after-init-hook #'global-auto-revert-mode)
+    (add-hook 'after-init-hook #'savehist-mode)
+    (add-hook 'after-init-hook #'save-place-mode)
+    (add-hook 'after-init-hook #'recentf-mode)
+    (add-hook 'after-init-hook #'which-key-mode))
+#+end_src
+* Minibuffer completion
+Vertico draws the candidate list, Orderless matches space-separated parts in any order, and Marginalia adds annotations (=M-A= cycles their detail). File names keep =partial-completion= so that path shorthand works.
+
+#+begin_src emacs-lisp
+  (use-package vertico
+    :hook (after-init . vertico-mode))
+
+  (use-package orderless
+    :custom
+    (completion-styles '(orderless basic))
+    (completion-category-overrides '((file (styles partial-completion))))
+    (completion-pcm-leading-wildcard t))
+
+  (use-package marginalia
+    :bind (:map minibuffer-local-map
+                ("M-A" . marginalia-cycle))
+    :hook (after-init . marginalia-mode))
+
+
+  (use-package embark
+    :bind
+    (("C-." . embark-act)         ;; pick some comfortable binding
+     ("C-;" . embark-dwim)        ;; good alternative: M-.
+     ("C-h B" . embark-bindings)) ;; alternative for `describe-bindings'
+
+    :init
+
+    ;; Optionally replace the key help with a completing-read interface
+    (setq prefix-help-command #'embark-prefix-help-command)
+
+    ;; Show the Embark target at point via Eldoc. You may adjust the
+    ;; Eldoc strategy, if you want to see the documentation from
+    ;; multiple providers. Beware that using this can be a little
+    ;; jarring since the message shown in the minibuffer can be more
+    ;; than one line, causing the modeline to move up and down:
+
+    ;; (add-hook 'eldoc-documentation-functions #'embark-eldoc-first-target)
+    ;; (setq eldoc-documentation-strategy #'eldoc-documentation-compose-eagerly)
+
+    ;; Add Embark to the mouse context menu. Also enable `context-menu-mode'.
+    ;; (context-menu-mode 1)
+    ;; (add-hook 'context-menu-functions #'embark-context-menu 100)
+
+    :config
+
+    ;; Hide the mode line of the Embark live/completions buffers
+    (add-to-list 'display-buffer-alist
+                 '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
+                   nil
+                   (window-parameters (mode-line-format . none)))))
+
+  ;; Consult users will also want the embark-consult package.
+  (use-package embark-consult) ; only need to install it, embark loads it after consult if found
+
+#+end_src
+
+* Consult
+These are the bindings from Consult's README, not custom ones. Each is autoloaded, so Consult loads on first use. Preview is debounced for commands that open files or run searches, to avoid stutter while moving through candidates.
+
+#+begin_src emacs-lisp
+(use-package consult
+  :bind (("C-c M-x" . consult-mode-command)
+         ("C-c h" . consult-history)
+         ("C-c k" . consult-kmacro)
+         ("C-c m" . consult-man)
+         ("C-c i" . consult-info)
+         ([remap Info-search] . consult-info)
+         ("C-x M-:" . consult-complex-command)
+         ("C-x b" . consult-buffer)
+         ("C-x 4 b" . consult-buffer-other-window)
+         ("C-x 5 b" . consult-buffer-other-frame)
+         ("C-x t b" . consult-buffer-other-tab)
+         ("C-x r b" . consult-bookmark)
+         ("C-x p b" . consult-project-buffer)
+         ("M-#" . consult-register-load)
+         ("M-'" . consult-register-store)
+         ("C-M-#" . consult-register)
+         ("M-y" . consult-yank-pop)
+         ("M-g e" . consult-compile-error)
+         ("M-g r" . consult-grep-match)
+         ("M-g f" . consult-flymake)
+         ("M-g g" . consult-goto-line)
+         ("M-g M-g" . consult-goto-line)
+         ("M-g o" . consult-outline)
+         ("M-g m" . consult-mark)
+         ("M-g k" . consult-global-mark)
+         ("M-g i" . consult-imenu)
+         ("M-g I" . consult-imenu-multi)
+         ("M-s d" . consult-find)
+         ("M-s c" . consult-locate)
+         ("M-s g" . consult-grep)
+         ("M-s G" . consult-git-grep)
+         ("M-s r" . consult-ripgrep)
+         ("M-s l" . consult-line)
+         ("M-s L" . consult-line-multi)
+         ("M-s k" . consult-keep-lines)
+         ("M-s u" . consult-focus-lines)
+         ("M-s e" . consult-isearch-history)
+         :map isearch-mode-map
+         ("M-e" . consult-isearch-history)
+         ("M-s e" . consult-isearch-history)
+         ("M-s l" . consult-line)
+         ("M-s L" . consult-line-multi)
+         :map minibuffer-local-map
+         ("M-s" . consult-history)
+         ("M-r" . consult-history))
+  :init
+  (advice-add #'register-preview :override #'consult-register-window)
+  (setq register-preview-delay 0.5
+        xref-show-xrefs-function #'consult-xref
+        xref-show-definitions-function #'consult-xref)
+  :config
+  (consult-customize
+   consult-theme :preview-key '(:debounce 0.2 any)
+   consult-ripgrep consult-git-grep consult-grep consult-man
+   consult-bookmark consult-recent-file consult-xref
+   consult-source-bookmark consult-source-file-register
+   consult-source-recent-file consult-source-project-recent-file
+   :preview-key '(:debounce 0.4 any))
+  (setq consult-narrow-key "<"))
+#+end_src
+
+* Just-Mode
+#+begin_src emacs-lisp
+  (use-package justl)
+#+end_src
+* In-buffer completion
+Corfu shows a popup for any completion source, including Eglot. =corfu-auto= opens it as you type; =corfu-preselect= selects the first candidate except when completing directories. Cape adds words from open buffers, file names and Elisp in Org blocks; =C-c p= is its upstream prefix map.
+
+#+begin_src emacs-lisp
+(use-package corfu
+  :custom
+  (corfu-auto t)
+  (corfu-preselect 'directory)
+  :hook (after-init . global-corfu-mode))
+
+(use-package cape
+  :bind ("C-c p" . cape-prefix-map)
+  :init
+  (add-hook 'completion-at-point-functions #'cape-dabbrev)
+  (add-hook 'completion-at-point-functions #'cape-file)
+  (add-hook 'completion-at-point-functions #'cape-elisp-block))
+#+end_src
+
+* Spell checking: Jinx
+Jinx checks only the visible text, using a small C module and =libenchant=. It is enabled per mode, so the module loads with the first text or code buffer. =M-$= corrects and =C-M-$= changes language. The module must be compiled once (see the install checklist).
+
+#+begin_src emacs-lisp
+(use-package jinx
+  :ensure nil
+  :hook ((text-mode prog-mode conf-mode) . jinx-mode)
+  :bind (("M-$" . jinx-correct)
+         ("C-M-$" . jinx-languages)))
+#+end_src
+
+** Dictionary completion in Org
+Jinx corrects words; =cape-dict= completes them. NixOS has no =/usr/share/dict/words=, so the path comes from =$WORDLIST=, set by =environment.wordlist.enable=.
+
+Org's own completion can claim plain words first, so the dictionary goes ahead of it, but steps aside for keywords, tags, LaTeX commands, links and source blocks. In =skip-chars-backward=, the string ="^ \t\n"= is a regex-style character set: a leading =^= negates the set, a literal space is a space, =\t= is a tab and =\n= is a newline. So point moves back over every character that is not whitespace, to the start of the current word. The character there is then compared with =#=, =:=, =\=, =[= and =<=.
+
+#+begin_src emacs-lisp
+(defun my/org-dictionary-capf ()
+  "Complete plain prose words from the dictionary."
+  (unless (or (org-in-src-block-p)
+              (save-excursion
+                (skip-chars-backward "^ \t\n")
+                (memq (char-after) '(?# ?: ?\\ ?\[ ?<))))
+    (cape-dict)))
+
+(defun my/org-completion-setup ()
+  "Add dictionary completion to this Org buffer."
+  (add-hook 'completion-at-point-functions #'my/org-dictionary-capf -10 t))
+
+(with-eval-after-load 'cape
+  (when-let* ((words (getenv "WORDLIST")))
+    (setq cape-dict-file words)))
+#+end_src
+
+* Org
+=~/org= holds everything; new captures go to =inbox.org=. =C-c a=, =C-c c= and =C-c l= are the bindings the Org manual recommends. The agenda scans =~/org= itself, not subdirectories, so Roam notes do not slow it down.
+
+#+begin_src emacs-lisp
+(use-package org
+  :ensure nil
+  :bind (("C-c a" . org-agenda)
+         ("C-c c" . org-capture)
+         ("C-c l" . org-store-link))
+  :hook (org-mode . my/org-completion-setup)
+  :custom
+  (org-directory (expand-file-name "~/org/"))
+  (org-agenda-files (list org-directory))
+  (org-default-notes-file (expand-file-name "inbox.org" org-directory))
+  (org-log-done 'time)
+  (org-hide-emphasis-markers t)
+  (org-pretty-entities t)
+  (org-ellipsis "…")
+  :config
+  (make-directory org-directory t))
+#+end_src
+
+** Appearance: org-modern
+Hooks as in its README, so it loads only with Org.
+
+#+begin_src emacs-lisp
+(use-package org-modern
+  :hook ((org-mode . org-modern-mode)
+         (org-agenda-finalize . org-modern-agenda)))
+#+end_src
+
+** Notes: org-roam
+Upstream bindings under =C-c n=. It uses Emacs's built-in SQLite; =org-roam-db-autosync-mode= keeps the index current once Roam has been used.
+
+#+begin_src emacs-lisp
+(use-package org-roam
+  :custom
+  (org-roam-directory (file-truename "~/org/roam/"))
+  :bind (("C-c n l" . org-roam-buffer-toggle)
+         ("C-c n f" . org-roam-node-find)
+         ("C-c n g" . org-roam-graph)
+         ("C-c n i" . org-roam-node-insert)
+         ("C-c n c" . org-roam-capture)
+         ("C-c n j" . org-roam-dailies-capture-today))
+  :config
+  (make-directory org-roam-directory t)
+  (setq org-roam-node-display-template
+        (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag)))
+  (org-roam-db-autosync-mode))
+#+end_src
+
+* Projects
+Built-in =project.el= with its default =C-x p= prefix. Nothing to configure or install.
+
+* Tree-sitter
+Emacs 31 replaces =treesit-auto=: =treesit-enabled-modes= switches to the =*-ts-mode= variants, and =treesit-auto-install-grammar= asks before building a missing grammar. Demanded because the mode remapping must exist before the first file opens.
+
+=no-littering= adds =var/treesit/= (outside =/nix/store=) as the grammar directory, but also changes the prompt to =ask-dir=, which asks for a directory every time. The last form restores the plain yes/no prompt, which still installs into that directory on 31.1.
+
+=M-x my/treesit-update-grammars= rebuilds installed grammars whose modes have been loaded this session. Restart Emacs afterwards, since loaded libraries stay in memory.
+
+#+begin_src emacs-lisp
+(use-package treesit
+  :ensure nil
+  :demand t
+  :config
+  (setopt treesit-enabled-modes t))
+
+(with-eval-after-load 'treesit
+  (setopt treesit-auto-install-grammar 'ask))
+
+(defun my/treesit-update-grammars ()
+  "Rebuild installed grammars that have a known recipe."
+  (interactive)
+  (require 'treesit)
+  (dolist (recipe treesit-language-source-alist)
+    (when (treesit-language-available-p (car recipe))
+      (treesit-install-language-grammar (car recipe)
+                                        (car treesit-extra-load-path)))))
+#+end_src
+
+* LSP: Eglot
+Eglot starts automatically in the supported modes. =eglot-autoshutdown= stops a server with its last buffer. =eglot-events-buffer-config= with size 0 disables protocol logging, a common source of lag; raise it when debugging.
+
+Server choices:
+- Python: =ty=, pinned because Eglot would otherwise prefer other installed servers.
+- Nix: =nixd=, pinned for the same reason.
+- C and C++: =clangd=, the best supported option, with =clang-tidy= checks. Give it a =compile_commands.json= (CMake: =-DCMAKE_EXPORT_COMPILE_COMMANDS=ON=; Make: =bear -- make=).
+- JavaScript and JSON: Eglot's defaults, =typescript-language-server= and =vscode-json-language-server=.
+
+No LSP keybindings are added; use =M-.=, =M-?= and =M-x eglot-rename= / =eglot-code-actions=.
+
+#+begin_src emacs-lisp
+(use-package eglot
+  :ensure nil
+  :hook ((python-base-mode nix-mode
+          c-mode c-ts-mode c++-mode c++-ts-mode
+          js-mode js-ts-mode js-json-mode json-ts-mode)
+         . eglot-ensure)
+  :custom
+  (eglot-autoshutdown t)
+  (eglot-events-buffer-config '(:size 0))
+  :config
+  (add-to-list 'eglot-server-programs
+               '((python-mode python-ts-mode) . ("ty" "server")))
+  (add-to-list 'eglot-server-programs '(nix-mode . ("nixd")))
+  (add-to-list 'eglot-server-programs
+               '((c-mode c-ts-mode c++-mode c++-ts-mode)
+                 . ("clangd" "--clang-tidy"))))
+#+end_src
+
+* Languages
+** Python linting
+Eglot runs one server per buffer, here =ty=. =flymake-ruff= adds Ruff's diagnostics alongside it, attached after Eglot takes over Flymake, as its README describes. The mode check keeps it out of other languages.
+
+#+begin_src emacs-lisp
+(defun my/ruff-with-eglot ()
+  "Add Ruff diagnostics to Eglot-managed Python buffers."
+  (when (derived-mode-p 'python-base-mode)
+    (flymake-ruff-load)))
+
+(use-package flymake-ruff
+  :commands flymake-ruff-load
+  :init
+  (add-hook 'eglot-managed-mode-hook #'my/ruff-with-eglot))
+#+end_src
+
+** Nix
+=nix-mode= rather than =nix-ts-mode=, because you found that =nix-ts-mode= indented wrongly on RET after a closing =};=.
+
+#+begin_src emacs-lisp
+(use-package nix-mode
+  :mode "\\.nix\\'")
+#+end_src
+
+The regex ="\\.nix\\'"= matches file names ending in =.nix=:
+- =\\.= is a literal dot. The regex needs =\.=, and the Lisp string doubles the backslash. A bare =.= would match any character.
+- =nix= matches those three letters.
+- =\\'= (regex =\'=) anchors the match to the end of the string, so =foo.nix.bak= does not match.
+
+** Lisp: Emacs Lisp, Guile and Scheme
+Emacs Lisp needs nothing extra. Geiser provides a REPL, evaluation and documentation for Scheme files, with Guile as the implementation. =C-c C-z= switches to the REPL. Coloured parentheses are limited to Lisp buffers, where they help most.
+
+#+begin_src emacs-lisp
+(use-package geiser-guile
+  :custom
+  (geiser-default-implementation 'guile))
+
+(use-package rainbow-delimiters
+  :hook ((emacs-lisp-mode scheme-mode) . rainbow-delimiters-mode))
+#+end_src
+
+* Formatting: Apheleia
+Formats asynchronously after saving and keeps point in place. Overrides:
+- Python: Ruff import sorting, then Ruff format.
+- JavaScript and JSON: =dprint= instead of Prettier. It needs a project or global =dprint= config.
+- Scheme: Emacs indentation.
+
+Nix (=nixfmt=), C/C++ (=clang-format=, which reads the project's =.clang-format=) and Emacs Lisp already have the right defaults. =dprint= is not used for C because =clang-format= is the native tool.
+
+#+begin_src emacs-lisp
+(use-package apheleia
+  :hook (after-init . apheleia-global-mode)
+  :config
+  (dolist (mode '(python-mode python-ts-mode))
+    (setf (alist-get mode apheleia-mode-alist) '(ruff-isort ruff)))
+  (dolist (mode '(js-mode js-ts-mode js-json-mode json-ts-mode))
+    (setf (alist-get mode apheleia-mode-alist) 'dprint))
+  (setf (alist-get 'scheme-mode apheleia-mode-alist) 'lisp-indent))
+#+end_src
+
+* Version control
+=magit= binds =C-x g= itself. =majutsu= is installed from its repository with =package-vc=; =:rev :newest= is what upstream recommends, and you can replace =:newest= with a commit hash to pin it. It has no default global key, so use =M-x majutsu=.
+
+#+begin_src emacs-lisp
+(use-package magit)
+
+(use-package majutsu
+  :vc (:url "https://github.com/0WD0/majutsu" :rev :newest)
+  :commands (majutsu majutsu-log majutsu-dispatch))
+#+end_src
+
+* Interface
+** Dashboard
+Demanded because it is the startup screen. Only recent files and projects are listed; an agenda section would load all of Org at startup. Under the daemon, =initial-buffer-choice= makes new =emacsclient -c= frames open it.
+
+#+begin_src emacs-lisp
+(use-package dashboard
+  :demand t
+  :custom
+  (dashboard-startup-banner 'logo)
+  (dashboard-projects-backend 'project-el)
+  (dashboard-items '((recents . 5) (projects . 5)))
+  :config
+  (dashboard-setup-startup-hook)
+  (when (daemonp)
+    (setq initial-buffer-choice #'dashboard-open)))
+#+end_src
+
+** Modeline
+=mood-line= is small and needs no icon font, so it looks the same in GUI and terminal frames.
+
+#+begin_src emacs-lisp
+(use-package mood-line
+  :hook (after-init . mood-line-mode))
+#+end_src
+
+** Icons
+Nerd icons in completion lists, the Corfu popup and Dired only, each loaded with its host feature. They need the Symbols Nerd Font (and, in terminals, a terminal that can show it).
+
+#+begin_src emacs-lisp
+(use-package nerd-icons-completion
+  :hook (marginalia-mode . nerd-icons-completion-marginalia-setup))
+
+(use-package nerd-icons-corfu
+  :commands nerd-icons-corfu-formatter
+  :init
+  (with-eval-after-load 'corfu
+    (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter)))
+
+(use-package nerd-icons-dired
+  :hook (dired-mode . nerd-icons-dired-mode))
+#+end_src

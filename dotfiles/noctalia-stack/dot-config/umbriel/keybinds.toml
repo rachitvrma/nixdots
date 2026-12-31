@@ -1,9 +1,9 @@
 [keybinds]
 # Applications and session
-"Mod+Return" = { action = "spawn xdg-terminal-exec", repeat = false }
+"Mod+Return" = { action = "spawn systemd-run --user emacsclient -c \"\"", repeat = false }
 "Mod+E" = { action = "spawn systemd-run --user luciole", repeat = false }
 "Mod+T" = { action = "spawn xdg-terminal-exec", repeat = false }
-"Mod+Shift+T" = { action = "spawn-floating kitty --title=\"flying_kitty\"", repeat = false }
+"Mod+Shift+T" = { action = "spawn-floating foot --title=\"flying_foot\"", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Slash" = "cheatsheet-toggle"
 "Mod+Q" = { action = "window-close", repeat = false }
@@ -11,7 +11,7 @@
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
 # Open dmenu applications here
-"Mod+B" = "spawn systemd-run --user qutebrowser"
+"Mod+B" = "spawn systemd-run --user nyxt"
 
 # Focus and movement
 "Mod+Left" = "window-focus-left"
